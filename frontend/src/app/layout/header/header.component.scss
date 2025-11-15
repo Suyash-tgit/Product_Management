@@ -1,0 +1,24 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 60px;
+  background-color: var(--content-bg);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  
+  h1 {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--primary-color);
+  }
+  
+  button {
+    background-color: var(--error-color);
+    
+    &:hover {
+      background-color: #b22a38;
+    }
+  }
+}

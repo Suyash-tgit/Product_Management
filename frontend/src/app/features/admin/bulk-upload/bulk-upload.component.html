@@ -1,0 +1,45 @@
+<!-- Use the 'container' style from styles.scss -->
+<div class="container" style="max-width: 700px;">
+  <h2>Bulk Product Upload</h2>
+  <p>Upload a CSV file with columns: <strong>name, price, categoryName</strong></p>
+  
+  <div class="upload-controls">
+    <input 
+      type="file" 
+      (change)="onFileSelected($event)" 
+      accept=".csv"
+      [disabled]="isLoading"
+    >
+    
+    <!-- Button is disabled while loading -->
+    <button (click)="onUpload()" [disabled]="!selectedFile || isLoading">
+      @if (isLoading) {
+        <span>Uploading, please wait...</span>
+      } @else {
+        <span>Upload File</span>
+      }
+    </button>
+  </div>
+  
+  @if (message) {
+    <!-- Message styling -->
+    <div 
+      class="message-box"
+      [class.success]="isSuccess" 
+      [class.error]="!isSuccess"
+    >
+      <p>{{ message }}</p>
+      
+      <!-- *THE UI REFLECTION* -->
+      <!-- On success, show a button to navigate to the product list -->
+      @if (isSuccess) {
+        <button 
+          routerLink="/products" 
+          class="view-products-btn"
+        >
+          Go to Product List
+        </button>
+      }
+    </div>
+  }
+</div>

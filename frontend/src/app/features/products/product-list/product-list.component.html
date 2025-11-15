@@ -1,0 +1,129 @@
+<div class="form-container" style="max-width: 800px; margin-bottom: 24px;">
+  
+  <h2>{{ currentEditId ? 'Edit Product' : 'Create New Product' }}</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    
+    <div class="form-field">
+      <label for="name">Product Name</label>
+      <input id="name" type="text" formControlName="name">
+    </div>
+    
+    <div class="form-field">
+      <label for="price">Price</label>
+      <input id="price" type="number" formControlName="price" min="0.01" step="0.01">
+    </div>
+    
+    <div class="form-field">
+      <label for="category">Category</label>
+      <select id="category" formControlName="categoryId">
+        <option value="" disabled>Select a category</option>
+        @if (categories$ | async; as categories) {
+          @for (cat of categories; track cat.uniqueId) {
+            <option [value]="cat.uniqueId">{{ cat.name }}</option>
+          }
+        }
+      </select>
+    </div>
+    
+    <div class="form-field">
+      <label for="image">Product Image</label>
+      <input id="image" type="file" (change)="onFileSelected($event)" accept="image/*">
+    </div>
+    
+    @if (imagePreview) {
+      <div class="image-preview" style="margin-top: 10px;">
+        <img [src]="imagePreview" alt="Image Preview" style="max-width: 150px; border-radius: 6px;">
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="error">{{ errorMessage }}</div>
+    }
+    
+    <div class="form-actions" style="display: flex; gap: 10px; margin-top: 16px;">
+      <button type="submit" [disabled]="productForm.invalid">
+        {{ currentEditId ? 'Update Product' : 'Create Product' }}
+      </button>
+      @if (currentEditId) {
+        <button type="button" (click)="resetFormAndReload()" class="secondary">
+          Cancel Edit
+        </button>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="list-container">
+  <div class="list-header">
+    <h2>Product List</h2>
+    </div>
+
+  <div class="filters">
+    <input 
+      type="text" 
+      placeholder="Search products or categories..."
+      [(ngModel)]="search"
+      (keyup.enter)="onSearch()"
+    >
+    <button (click)="onSearch()">Search</button>
+    <select (change)="onSortChange($event)">
+      <option value="price,ASC">Sort by Price (Low to High)</option>
+      <option value="price,DESC">Sort by Price (High to Low)</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of products; track product.uniqueId) {
+        <tr>
+          <td>
+            @if (product.image) {
+              <img [src]="'http://localhost:8080' + product.image" alt="{{product.name}}" class="product-image">
+            } @else {
+              <div class="no-image">No Image</div>
+            }
+          </td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.category.name }}</td>
+          <td>{{ product.price | currency }}</td>
+          <td class="actions">
+            <button (click)="onEdit(product)" class="edit">
+              Edit
+            </button>
+            <button (click)="onDelete(product.uniqueId)" class="delete">
+              Delete
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5">No products found.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button [disabled]="currentPage === 1" (click)="onPageChange(currentPage - 1)">
+      &laquo; Prev
+    </button>
+    @for (page of getPageNumbers(); track page) {
+      <button [class.active]="page === currentPage" (click)="onPageChange(page)">
+        {{ page }}
+      </button>
+    }
+    <button [disabled]="currentPage === totalPages" (click)="onPageChange(currentPage + 1)">
+      Next &raquo;
+    </button>
+  </div>
+</div>

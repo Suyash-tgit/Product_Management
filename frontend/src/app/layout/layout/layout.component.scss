@@ -1,0 +1,26 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+app-header {
+  flex-shrink: 0; // Prevent header from shrinking
+}
+
+.main-container {
+  display: flex;
+  flex-grow: 1; // Take up remaining vertical space
+  overflow: hidden; // Prevent double scrollbars
+}
+
+app-sidebar {
+  flex-shrink: 0; // Prevent sidebar from shrinking
+}
+
+.content-area {
+  flex-grow: 1; // Take up remaining horizontal space
+  padding: 24px;
+  overflow-y: auto; // Allow content to scroll
+  background-color: var(--bg-color);
+}

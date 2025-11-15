@@ -1,0 +1,37 @@
+<div class="category-container">
+  
+  <div class="form-section">
+    <h3>{{ currentEditId ? 'Edit Category' : 'Create New Category' }}</h3>
+    
+    <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+      <input type="text" formControlName="name" placeholder="Category Name">
+      
+      <div class="form-actions">
+        <button type="submit" [disabled]="categoryForm.invalid">
+          {{ currentEditId ? 'Update' : 'Create' }}
+        </button>
+        @if (currentEditId) {
+          <button type="button" (click)="resetFormAndReload()" class="secondary">
+            Cancel Edit
+          </button>
+        }
+      </div>
+    </form>
+    @if (errorMessage) { <div class="error">{{ errorMessage }}</div> }
+  </div>
+  
+  <div class="list-section">
+    <h3>Existing Categories</h3>
+    <ul>
+      @for (category of categories; track category.uniqueId) {
+        <li>
+          {{ category.name }}
+          <span>
+            <button (click)="onEdit(category)" class="edit">Edit</button>
+            <button (click)="onDelete(category.uniqueId)" class="delete">Delete</button>
+          </span>
+        </li>
+      }
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,109 @@
+<!-- <div class="form-container">
+  <h2>{{ editId ? 'Edit Product' : 'Create New Product' }}</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    
+    <div class="form-field">
+      <label for="name">Product Name</label>
+      <input id="name" type="text" formControlName="name">
+    </div>
+    
+    <div class="form-field">
+      <label for="price">Price</label>
+      <input id="price" type="number" formControlName="price" min="0.01" step="0.01">
+    </div>
+    
+    <div class="form-field">
+      <label for="category">Category</label>
+      <select id="category" formControlName="categoryId">
+        <option value="" disabled>Select a category</option>
+        @if (categories$ | async; as categories) {
+          @for (cat of categories; track cat.uniqueId) {
+            <option [value]="cat.uniqueId">{{ cat.name }}</option>
+          }
+        }
+      </select>
+    </div>
+    
+    <div class="form-field">
+      <label for="image">Product Image</label>
+      <input id="image" type="file" (change)="onFileSelected($event)" accept="image/*">
+      <small>Leave blank to keep the existing image (if editing).</small>
+    </div>
+    
+    @if (imagePreview) {
+      <div class="image-preview">
+        <img [src]="imagePreview" alt="Image Preview">
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="error">{{ errorMessage }}</div>
+    }
+    
+    <div class="form-actions">
+      <button type="submit">
+        {{ editId ? 'Update Product' : 'Create Product' }}
+      </button>
+      <button type="button" routerLink="/products" class="secondary">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div> -->
+
+<div class="form-container">
+  <h2>{{ editId ? 'Edit Product' : 'Create New Product' }}</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    
+    <div class="form-field">
+      <label for="name">Product Name</label>
+      <input id="name" type="text" formControlName="name">
+    </div>
+    
+    <div class="form-field">
+      <label for="price">Price</label>
+      <input id="price" type="number" formControlName="price" min="0.01" step="0.01">
+    </div>
+    
+    <div class="form-field">
+      <label for="category">Category</label>
+      <select id="category" formControlName="categoryId">
+        <option value="" disabled>Select a category</option>
+        @if (categories$ | async; as categories) {
+          @for (cat of categories; track cat.uniqueId) {
+            <option [value]="cat.uniqueId">{{ cat.name }}</option>
+          }
+        }
+      </select>
+    </div>
+    
+    <div class="form-field">
+      <label for="image">Product Image</label>
+      <input id="image" type="file" (change)="onFileSelected($event)" accept="image/*">
+      @if(editId) {
+        <small>Leave blank to keep the existing image.</small>
+      }
+    </div>
+    
+    @if (imagePreview) {
+      <div class="image-preview">
+        <img [src]="imagePreview" alt="Image Preview">
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="error">{{ errorMessage }}</div>
+    }
+    
+    <div class="form-actions">
+      <button type="submit" [disabled]="productForm.invalid">
+        {{ editId ? 'Update Product' : 'Create Product' }}
+      </button>
+      <button type="button" routerLink="/products" class="secondary">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

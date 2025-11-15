@@ -1,0 +1,219 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; // Space between the two main containers
+}
+
+// --- 1. Form Container Styles ---
+.form-container {
+  background-color: var(--content-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  
+  h2 {
+    font-weight: 500;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+  }
+
+  // This simple grid is much cleaner than a single column
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr; // 2-column layout
+    gap: 20px;
+  }
+  
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+  }
+
+  // Make the file input and preview span both columns
+  .form-field-span-2 {
+    grid-column: span 2;
+  }
+  
+  .image-preview {
+    grid-column: span 2;
+    margin-top: 10px;
+    
+    img {
+      max-width: 150px;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+    }
+  }
+  
+  .form-actions {
+    grid-column: span 2; // Span full width
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    
+    button.secondary {
+      background-color: var(--secondary-color);
+      &:hover { background-color: #5a6268; }
+    }
+  }
+
+  .error {
+    grid-column: span 2;
+  }
+}
+
+// --- 2. List Container Styles ---
+.list-container {
+  background-color: var(--content-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+}
+
+// Header for the list
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  
+  h2 {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+// Filters
+.filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  
+  input[type="text"] {
+    flex-grow: 1;
+  }
+  
+  select {
+    min-width: 220px;
+  }
+}
+
+// Table
+table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  thead tr {
+    background-color: #f1f3f5;
+    text-align: left;
+  }
+  
+  th, td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  th {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  
+  tbody tr {
+    transition: background-color 0.2s ease;
+    
+    &:hover {
+      background-color: #f8f9fa;
+    }
+    
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+  
+  td {
+    vertical-align: middle;
+  }
+  
+  .product-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+  }
+  
+  .no-image {
+    width: 50px;
+    height: 50px;
+    background-color: #f1f3f5;
+    color: var(--text-muted);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius);
+    text-align: center;
+  }
+  
+  .actions {
+    display: flex;
+    gap: 8px;
+    
+    button {
+      padding: 6px 12px;
+      font-size: 14px;
+      
+      &.edit {
+        background-color: var(--primary-color);
+        &:hover { background-color: var(--primary-hover); }
+      }
+      
+      &.delete {
+        background-color: var(--error-color);
+        &:hover { background-color: #b22a38; }
+      }
+    }
+  }
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding-top: 20px;
+  
+  button {
+    background-color: var(--content-bg);
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    
+    &:hover {
+      background-color: #f1f3f5;
+    }
+    
+    &:disabled {
+      background-color: #f8f9fa;
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+    
+    &.active {
+      background-color: var(--primary-color);
+      color: #fff;
+      border-color: var(--primary-color);
+    }
+  }
+}

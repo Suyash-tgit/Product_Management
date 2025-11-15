@@ -1,0 +1,106 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* 1. CSS Variables (Your App's Theme) */
+:root {
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+  --secondary-color: #6c757d;
+  --bg-color: #f8f9fa;
+  --content-bg: #ffffff;
+  --sidebar-bg: #343a40;
+  --sidebar-text: #f1f1f1;
+  --sidebar-active: var(--primary-color);
+  --border-color: #dee2e6;
+  --text-color: #212529;
+  --text-muted: #6c757d;
+  --success-color: #28a745;
+  --error-color: #dc3545;
+  
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 10px rgba(0,0,0,0.08);
+  --border-radius: 6px;
+}
+
+/* 2. Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* 3. Global Form & Button Styles */
+button {
+  cursor: pointer;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: var(--border-radius);
+  border: none;
+  background-color: var(--primary-color);
+  color: white;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--primary-hover);
+  }
+  
+  &:disabled {
+    background-color: var(--secondary-color);
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: #fff;
+  
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+  }
+}
+
+/* 4. Utility Classes */
+.container {
+  padding: 24px;
+  background-color: var(--content-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.success {
+  color: var(--success-color);
+  background-color: #e9f7ec;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  margin-top: 16px;
+}
+
+.error {
+  color: var(--error-color);
+  background-color: #fdf0f1;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  margin-top: 16px;
+}

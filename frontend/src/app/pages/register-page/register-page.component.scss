@@ -1,0 +1,85 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: var(--bg-color);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  background: var(--content-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  
+  h2 {
+    text-align: center;
+    font-weight: 500;
+    margin-bottom: 24px;
+    color: var(--text-color);
+  }
+  
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+  }
+  
+  .error-message {
+    color: var(--error-color);
+    background-color: #fdf0f1;
+    border: 1px solid var(--error-color);
+    text-align: center;
+    padding: 10px;
+    border-radius: var(--border-radius);
+  }
+
+  .success-message {
+    color: var(--success-color);
+    background-color: #e9f7ec;
+    border: 1px solid var(--success-color);
+    text-align: center;
+    padding: 10px;
+    border-radius: var(--border-radius);
+  }
+  
+  button {
+    margin-top: 8px;
+    width: 100%;
+  }
+  
+  .register-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+    
+    span {
+      color: var(--text-muted);
+    }
+    
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 5px;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

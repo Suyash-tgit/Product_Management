@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.container {
+  padding: 24px;
+  background-color: var(--content-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  
+  h2 {
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  
+  p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+}
+
+.upload-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  
+  input[type="file"] {
+    flex-grow: 1;
+  }
+}
+
+.message-box {
+  padding: 16px;
+  border-radius: var(--border-radius);
+  margin-top: 20px;
+  
+  &.success {
+    background-color: #e9f7ec;
+    border: 1px solid var(--success-color);
+    color: var(--success-color);
+  }
+  
+  &.error {
+    background-color: #fdf0f1;
+    border: 1px solid var(--error-color);
+    color: var(--error-color);
+  }
+  
+  p {
+    margin: 0;
+    color: inherit;
+    font-weight: 500;
+  }
+}
+
+.view-products-btn {
+  margin-top: 16px;
+  background-color: var(--success-color);
+  
+  &:hover {
+    background-color: #218838;
+  }
+}

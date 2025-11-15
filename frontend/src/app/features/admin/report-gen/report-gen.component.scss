@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  max-width: 600px;
+  padding: 24px;
+  background-color: var(--content-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  
+  h2 {
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  
+  p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  
+  button {
+    background-color: var(--success-color);
+    
+    &:hover {
+      background-color: #1e7e34;
+    }
+  }
+}
